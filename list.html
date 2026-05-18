@@ -2,56 +2,52 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Список ресторанів</title>
+    <title>Довідник країн світу</title>
     <style>
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
-        th { background-color: #f4f4f4; }
-        .actions a { margin-right: 10px; text-decoration: none; color: blue; }
-        .search-box { margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-family: sans-serif; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #e9ecef; }
+        .search-section { background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .btn-add { display: inline-block; padding: 10px 15px; background: green; color: white; text-decoration: none; border-radius: 3px; }
     </style>
 </head>
 <body>
-    <h1>Ресторани міста</h1>
+    <h1>Список країн</h1>
 
-    <div class="search-box">
-        <form method="GET" action="">
-            <input type="text" name="q" value="{{ query }}" placeholder="Пошук за спеціалізацією...">
-            <button type="submit">Пошук</button>
-            {% if query %}<a href="{% url 'restaurant_list' %}">Скинути</a>{% endif %}
+    <div class="search-section">
+        <form method="GET">
+            <input type="text" name="q" value="{{ query }}" placeholder="Пошук за континентом...">
+            <button type="submit">Знайти</button>
+            {% if query %}<a href="{% url 'country_list' %}">Очистити</a>{% endif %}
         </form>
     </div>
 
-    <a href="{% url 'restaurant_add' %}" style="font-weight: bold;">+ Додати новий ресторан</a>
+    <a href="{% url 'country_add' %}" class="btn-add">✚ Додати нову країну</a>
 
     <table>
-        <thead>
-            <tr>
-                <th>Назва</th>
-                <th>Спеціалізація</th>
-                <th>Адреса</th>
-                <th>Контакти</th>
-                <th>Дії</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for res in restaurants %}
-            <tr>
-                <td>{{ res.name }}</td>
-                <td>{{ res.specialization }}</td>
-                <td>{{ res.address }}</td>
-                <td>{{ res.phone }}{% if res.website %}<br><a href="{{ res.website }}" target="_blank">Сайт</a>{% endif %}</td>
-                <td class="actions">
-                    <a href="{% url 'restaurant_edit' res.pk %}">Редагувати</a>
-                    <a href="{% url 'restaurant_delete' res.pk %}" style="color: red;">Видалити</a>
-                </td>
-            </tr>
-            {% empty %}
-            <tr>
-                <td colspan="5">Ресторанів не знайдено.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
+        <tr>
+            <th>Назва</th>
+            <th>Столиця</th>
+            <th>Населення</th>
+            <th>Площа</th>
+            <th>Континент</th>
+            <th>Дії</th>
+        </tr>
+        {% for c in countries %}
+        <tr>
+            <td>{{ c.name }}</td>
+            <td>{{ c.capital }}</td>
+            <td>{{ c.population|floatformat:"0" }}</td>
+            <td>{{ c.area }} км²</td>
+            <td>{{ c.continent }}</td>
+            <td>
+                <a href="{% url 'country_edit' c.pk %}">Редагувати</a> | 
+                <a href="{% url 'country_delete' c.pk %}" style="color:red">Видалити</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">Дані відсутні.</td></tr>
+        {% endfor %}
     </table>
 </body>
 </html>

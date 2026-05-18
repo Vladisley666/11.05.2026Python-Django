@@ -1,12 +1,11 @@
 from django import forms
-from .models import Restaurant
+from .models import Country
 
-class RestaurantForm(forms.ModelForm):
+class CountryForm(forms.ModelForm):
     class Meta:
-        model = Restaurant
-        fields = ['name', 'specialization', 'address', 'website', 'phone']
+        model = Country
+        fields = ['name', 'capital', 'population', 'area', 'continent']
         widgets = {
-            'address': forms.Textarea(attrs={'rows': 3}),
-            'name': forms.TextInput(attrs={'placeholder': 'Введіть назву...'}),
-            'specialization': forms.TextInput(attrs={'placeholder': 'Наприклад: Італійська кухня'}),
+            'name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Наприклад: Україна'}),
+            'continent': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Наприклад: Європа'}),
         }

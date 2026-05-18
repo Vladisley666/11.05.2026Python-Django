@@ -2,8 +2,8 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('', views.restaurant_list, name='restaurant_list'),
-    path('add/', views.restaurant_add, name='restaurant_add'),
-    path('edit/<int:pk>/', views.restaurant_edit, name='restaurant_edit'),
-    path('delete/<int:pk>/', views.restaurant_delete, name='restaurant_delete'),
+    path('', views.country_list, name='country_list'),
+    path('add/', views.country_add, name='country_add'),
+    path('edit/<int:pk>/', views.country_edit, name='country_edit'),
+    path('delete/<int:pk>/', views.country_delete, name='country_delete'),
 ]

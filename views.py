@@ -1,44 +1,44 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Restaurant
-from .forms import RestaurantForm
+from .models import Country
+from .forms import CountryForm
 
-def restaurant_list(request):
+def country_list(request):
     query = request.GET.get('q', '').strip()
     if query:
-        # Пошук за спеціалізацією (нечутливий до регістру)
-        restaurants = Restaurant.objects.filter(specialization__icontains=query)
+        # Пошук за назвою континенту
+        countries = Country.objects.filter(continent__icontains=query)
     else:
-        restaurants = Restaurant.objects.all()
+        countries = Country.objects.all()
     
-    return render(request, 'restaurants/list.html', {
-        'restaurants': restaurants,
+    return render(request, 'countries/list.html', {
+        'countries': countries,
         'query': query
     })
 
-def restaurant_add(request):
+def country_add(request):
     if request.method == "POST":
-        form = RestaurantForm(request.POST)
+        form = CountryForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('restaurant_list')
+            return redirect('country_list')
     else:
-        form = RestaurantForm()
-    return render(request, 'restaurants/form.html', {'form': form, 'title': 'Додати новий ресторан'})
+        form = CountryForm()
+    return render(request, 'countries/form.html', {'form': form, 'title': 'Додати країну'})
 
-def restaurant_edit(request, pk):
-    restaurant = get_object_or_404(Restaurant, pk=pk)
+def country_edit(request, pk):
+    country = get_object_or_404(Country, pk=pk)
     if request.method == "POST":
-        form = RestaurantForm(request.POST, instance=restaurant)
+        form = CountryForm(request.POST, instance=country)
         if form.is_valid():
             form.save()
-            return redirect('restaurant_list')
+            return redirect('country_list')
     else:
-        form = RestaurantForm(instance=restaurant)
-    return render(request, 'restaurants/form.html', {'form': form, 'title': 'Редагувати ресторан'})
+        form = CountryForm(instance=country)
+    return render(request, 'countries/form.html', {'form': form, 'title': 'Редагувати дані про країну'})
 
-def restaurant_delete(request, pk):
-    restaurant = get_object_or_404(Restaurant, pk=pk)
+def country_delete(request, pk):
+    country = get_object_or_404(Country, pk=pk)
     if request.method == "POST":
-        restaurant.delete()
-        return redirect('restaurant_list')
-    return render(request, 'restaurants/confirm_delete.html', {'restaurant': restaurant})
+        country.delete()
+        return redirect('country_list')
+    return render(request, 'countries/confirm_delete.html', {'country': country})

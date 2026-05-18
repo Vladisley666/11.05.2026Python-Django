@@ -1,16 +1,16 @@
 from django.db import models
 
-class Restaurant(models.Model):
-    name = models.CharField(max_length=100, verbose_name="Назва")
-    specialization = models.CharField(max_length=100, verbose_name="Спеціалізація")
-    address = models.TextField(verbose_name="Адреса")
-    website = models.URLField(blank=True, null=True, verbose_name="Вебсайт")
-    phone = models.CharField(max_length=20, verbose_name="Контактний телефон")
+class Country(models.Model):
+    name = models.CharField(max_length=100, verbose_name="Назва країни")
+    capital = models.CharField(max_length=100, verbose_name="Столиця")
+    population = models.BigIntegerField(verbose_name="Кількість населення")
+    area = models.FloatField(verbose_name="Площа (км²)")
+    continent = models.CharField(max_length=50, verbose_name="Континент")
 
     def __str__(self):
         return self.name
 
     class Meta:
-        verbose_name = "Ресторан"
-        verbose_name_plural = "Ресторани"
+        verbose_name = "Країна"
+        verbose_name_plural = "Країни"
         ordering = ['name']

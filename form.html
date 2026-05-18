@@ -8,10 +8,11 @@
     <h1>{{ title }}</h1>
     <form method="POST">
         {% csrf_token %}
-        {{ form.as_p }}
-        <hr>
-        <button type="submit">Зберегти дані</button>
-        <a href="{% url 'restaurant_list' %}">Скасувати та повернутися</a>
+        <div style="max-width: 400px;">
+            {{ form.as_p }}
+        </div>
+        <button type="submit">Зберегти</button>
+        <a href="{% url 'country_list' %}">Назад до списку</a>
     </form>
 </body>
 </html>
