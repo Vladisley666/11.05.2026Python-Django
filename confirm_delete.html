@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Видалення ресторану</title>
+</head>
+<body>
+    <h1>Підтвердження видалення</h1>
+    <p>Ви впевнені, що хочете видалити ресторан <strong>"{{ restaurant.name }}"</strong>?</p>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" style="background-color: red; color: white; padding: 10px;">Так, видалити назавжди</button>
+        <a href="{% url 'restaurant_list' %}">Ні, скасувати</a>
+    </form>
+</body>
+</html>

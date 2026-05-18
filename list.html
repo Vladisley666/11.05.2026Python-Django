@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Список ресторанів</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .actions a { margin-right: 10px; text-decoration: none; color: blue; }
+        .search-box { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Ресторани міста</h1>
+
+    <div class="search-box">
+        <form method="GET" action="">
+            <input type="text" name="q" value="{{ query }}" placeholder="Пошук за спеціалізацією...">
+            <button type="submit">Пошук</button>
+            {% if query %}<a href="{% url 'restaurant_list' %}">Скинути</a>{% endif %}
+        </form>
+    </div>
+
+    <a href="{% url 'restaurant_add' %}" style="font-weight: bold;">+ Додати новий ресторан</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Назва</th>
+                <th>Спеціалізація</th>
+                <th>Адреса</th>
+                <th>Контакти</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for res in restaurants %}
+            <tr>
+                <td>{{ res.name }}</td>
+                <td>{{ res.specialization }}</td>
+                <td>{{ res.address }}</td>
+                <td>{{ res.phone }}{% if res.website %}<br><a href="{{ res.website }}" target="_blank">Сайт</a>{% endif %}</td>
+                <td class="actions">
+                    <a href="{% url 'restaurant_edit' res.pk %}">Редагувати</a>
+                    <a href="{% url 'restaurant_delete' res.pk %}" style="color: red;">Видалити</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">Ресторанів не знайдено.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

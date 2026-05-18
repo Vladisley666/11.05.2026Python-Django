@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <hr>
+        <button type="submit">Зберегти дані</button>
+        <a href="{% url 'restaurant_list' %}">Скасувати та повернутися</a>
+    </form>
+</body>
+</html>
